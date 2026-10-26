@@ -369,56 +369,68 @@ const LS_MEALS = 'gr_meals_log_v1';
 const LS_FREEACT = 'gr_freeactivity_log_v1';
 
 const DEFAULT_ROUTINE = {
-  updated: '2026-09-29',
+  updated: '2026-10-26 v3',
   days: [
     {
       id: 'lunes',
-      label: 'Lunes — Fuerza-Potencia Inferior',
+      label: 'Lunes — Fuerza-potencia + hipertrofia inferior',
       exercises: [
-        { name: 'Sentadilla', target: '4x3 @ 80%', sets: 4 },
-        { name: '→ Salto vertical con contramovimiento (contraste)', target: '4x3, peso corporal (subir altura si usás cajón)', sets: 4 },
-        { name: 'Peso muerto rumano (RDL)', target: '4x4 @ 72%', sets: 4 },
-        { name: '→ Salto al cajón', target: '3x4, peso corporal', sets: 3 },
-        { name: 'Zancada con salto', target: '3x6 por pierna, con mancuernas livianas', sets: 3 },
-        { name: 'Salto lateral unilateral (skater jump a upa, aterrizaje controlado)', target: '3x5 por lado', sets: 3 },
-        { name: 'Giro con balón medicinal', target: '3x10, un poco más de peso', sets: 3 }
+        { name: 'Sentadilla', target: '4x5 @ 77% (~100-105 kg), RPE 7-8. Sumá 2,5 kg cuando las 4 series salgan a RPE 7', sets: 4 },
+        { name: '→ Salto vertical con contramovimiento (contraste)', target: '4x3, peso corporal, máxima altura', sets: 4 },
+        { name: 'Peso muerto rumano (RDL)', target: '3x6 @ RPE 7 (~80-85 kg)', sets: 3 },
+        { name: 'Sentadilla búlgara', target: '3x8 por pierna, con mancuernas', sets: 3 },
+        { name: 'Salto lateral unilateral (skater jump)', target: '3x5 por lado, aterrizaje clavado 2 seg', sets: 3 },
+        { name: 'Plancha Copenhague (aductores)', target: '3x20 seg por lado', sets: 3 },
+        { name: 'Finisher bici', target: '8 rondas: 20 seg fuerte / 40 seg suave', sets: 8 }
+      ]
+    },
+    {
+      id: 'martes',
+      label: 'Martes — Fuerza-potencia + hipertrofia superior (contacto)',
+      exercises: [
+        { name: 'Press banca', target: '4x5 @ 75% (~75 kg), RPE 7-8. Sumá 2,5 kg cuando las 4 series salgan a RPE 7', sets: 4 },
+        { name: '→ Lanzamiento balón medicinal desde el pecho', target: '4x3, explosivo', sets: 4 },
+        { name: 'Remo con barra', target: '4x8', sets: 4 },
+        { name: 'Dominadas (o jalón al pecho)', target: '3 series dejando 1-2 reps en reserva (jalón: 3x10)', sets: 3 },
+        { name: 'Press militar', target: '3x6-8', sets: 3 },
+        { name: 'Lanzamiento rotacional de balón medicinal contra la pared', target: '3x5 por lado, explosivo', sets: 3 },
+        { name: 'Press inclinado con mancuernas', target: '3x10', sets: 3 },
+        { name: 'Paseo del granjero', target: '4x30 m, pesado, tronco firme', sets: 4 }
       ]
     },
     {
       id: 'miercoles',
-      label: 'Miércoles — Fuerza-Potencia Superior',
+      label: 'Miércoles — Velocidad, cambios de dirección y contacto + circuito',
       exercises: [
-        { name: 'Press banca', target: '4x4 @ 78%', sets: 4 },
-        { name: '→ Lanzamiento balón medicinal desde el pecho (más pesado)', target: '4x3', sets: 4 },
-        { name: 'Remo con barra', target: '4x8', sets: 4 },
-        { name: 'Dominada explosiva (tirón rápido)', target: '4x3, peso corporal', sets: 4 },
-        { name: 'Press militar', target: '4x5 @ 72%', sets: 4 },
-        { name: 'Plancha lateral con toque de hombro (dinámica)', target: '3x30seg por lado', sets: 3 }
+        { name: 'Aceleraciones 10 m (salida parado, de costado y de espaldas)', target: '6x10 m, volvé caminando', sets: 6 },
+        { name: 'Sprints 20 m', target: '4x20 m, 90 seg de pausa', sets: 4 },
+        { name: 'Frenado: sprint 10 m + clavar en 3 pasos', target: '4 repeticiones', sets: 4 },
+        { name: '5-10-5 (pro agility)', target: '4 repeticiones, descanso completo', sets: 4 },
+        { name: 'Zigzag con conos (cortes de 45°)', target: '4 repeticiones, descanso completo', sets: 4 },
+        { name: 'Contacto: empuje de trineo (o empuje con el hombro contra bolsa/compañero)', target: '4x10 m, máxima potencia', sets: 4 },
+        { name: 'Circuito: Goblet squat', target: '3 vueltas x 40 seg trabajo / 20 seg pausa (1 min entre vueltas)', sets: 3 },
+        { name: 'Circuito: Flexiones de brazos', target: '3 vueltas x 40 seg', sets: 3 },
+        { name: 'Circuito: Swing con kettlebell', target: '3 vueltas x 40 seg', sets: 3 },
+        { name: 'Circuito: Remo invertido (o remo con banda)', target: '3 vueltas x 40 seg', sets: 3 }
       ]
     },
     {
       id: 'viernes',
-      label: 'Viernes — Potencia/Velocidad (pre-partido)',
+      label: 'Viernes — Activación pre-partido (25-30 min, terminar fresco)',
       exercises: [
-        { name: 'Sentadilla salto o skater jumps', target: '4x5, peso corporal, descanso completo entre series', sets: 4 },
-        { name: 'Salto al cajón con salida rápida (reactivo, altura baja-media)', target: '3x4', sets: 3 },
-        { name: 'Sprints cortos / skipping con cambios de dirección', target: '5x10-15m', sets: 5 },
-        { name: 'Press banca velocidad', target: '3x3 @ 45-50%, explosivo', sets: 3 },
-        { name: 'Movilidad tobillo/cadera + activación de glúteo', target: '2x12, bandas', sets: 2 }
+        { name: 'Movilidad tobillo/cadera + activación de glúteo', target: '2x12, bandas', sets: 2 },
+        { name: 'Salto al cajón reactivo (altura baja)', target: '3x3, rápido y liviano', sets: 3 },
+        { name: 'Aceleraciones 10 m', target: '4x10 m al 90%, pausa completa', sets: 4 },
+        { name: 'Cambios de dirección cortos (5-10-5 suave)', target: '3 repeticiones al 80%', sets: 3 },
+        { name: 'Lanzamiento balón medicinal desde el pecho', target: '2x3, explosivo', sets: 2 }
       ]
     },
     {
-      id: 'dia_a',
-      label: 'Día A — Velocidad pura (aceleración)',
+      id: 'domingo',
+      label: 'Domingo — Recuperación post-partido + zona 2',
       exercises: [
-        { name: 'Sprints 20-30m', target: '6-8 series, descanso completo 2-3min, foco en arranque y primeros pasos', sets: 7 }
-      ]
-    },
-    {
-      id: 'dia_d',
-      label: 'Día D — Cambios de dirección / agilidad',
-      exercises: [
-        { name: 'Recorrido en T o zigzag con conos', target: '6-8 repeticiones, descanso completo, foco en frenado y re-aceleración', sets: 7 }
+        { name: 'Bici, caminata o trote muy suave', target: '30-40 min a ritmo conversable (FC aprox. 115-135)', sets: 1 },
+        { name: 'Movilidad general + foam roller', target: '10 min', sets: 1 }
       ]
     }
   ]
@@ -453,6 +465,8 @@ function loadJSON(key, fallback) {
 function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
 let routine = loadJSON(LS_ROUTINE, DEFAULT_ROUTINE);
+// Si la rutina del código es más nueva que la guardada en el teléfono, se reemplaza (el historial no se toca)
+if (!routine.updated || routine.updated < DEFAULT_ROUTINE.updated) { routine = DEFAULT_ROUTINE; saveJSON(LS_ROUTINE, routine); }
 let trainingLog = loadJSON(LS_TRAINING, []);
 let anthroLog = loadJSON(LS_ANTRO, SEED_ANTRO);
 if (!localStorage.getItem(LS_ANTRO)) saveJSON(LS_ANTRO, anthroLog);
