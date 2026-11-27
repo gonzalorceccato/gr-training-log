@@ -5,7 +5,7 @@ Corre 100% en el navegador, sin backend: los datos se guardan en `localStorage` 
 
 ## Qué hace
 
-- **Rutina**: muestra la rutina fuerza-potencia actual (Lun/Mié/Vie). Editable en texto libre (JSON) desde la app.
+- **Rutina**: muestra la rutina fuerza-potencia actual (Lun/Mar/Mié/Vie). Editable en texto libre (JSON) desde la app.
 - **Registrar**: cargar series, reps, kg y RPE reales de cada sesión.
 - **Antropometría**: cargar peso, cintura, los 6 pliegues y los perímetros de cada medición. Viene precargada con el historial 01/2025–09/2026 del proyecto.
 - **Historial**: ver y borrar registros pasados.

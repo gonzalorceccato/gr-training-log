@@ -369,60 +369,54 @@ const LS_MEALS = 'gr_meals_log_v1';
 const LS_FREEACT = 'gr_freeactivity_log_v1';
 
 const DEFAULT_ROUTINE = {
-  updated: '2026-10-26 v3',
+  updated: '2026-11-27 v4',
   days: [
     {
       id: 'lunes',
-      label: 'Lunes — Fuerza-potencia + hipertrofia inferior',
+      label: 'Lunes — Inferior: fuerza + potencia (bloque masa 4 sem)',
       exercises: [
-        { name: 'Sentadilla', target: '4x5 @ 77% (~100-105 kg), RPE 7-8. Sumá 2,5 kg cuando las 4 series salgan a RPE 7', sets: 4 },
-        { name: '→ Salto vertical con contramovimiento (contraste)', target: '4x3, peso corporal, máxima altura', sets: 4 },
-        { name: 'Peso muerto rumano (RDL)', target: '3x6 @ RPE 7 (~80-85 kg)', sets: 3 },
-        { name: 'Sentadilla búlgara', target: '3x8 por pierna, con mancuernas', sets: 3 },
-        { name: 'Salto lateral unilateral (skater jump)', target: '3x5 por lado, aterrizaje clavado 2 seg', sets: 3 },
-        { name: 'Plancha Copenhague (aductores)', target: '3x20 seg por lado', sets: 3 },
-        { name: 'Finisher bici', target: '8 rondas: 20 seg fuerte / 40 seg suave', sets: 8 }
+        { name: 'Sentadilla', target: '4x5. Sem1 ~105 kg RPE 7 · Sem2 ~110 RPE 8 · Sem3 ~115 RPE 8-9 · Sem4 descarga 3x4 ~95. Ajustá a tu carga real', sets: 4 },
+        { name: '→ Salto vertical con contramovimiento (contraste)', target: '4x3, peso corporal, máxima altura, 2-3 min de pausa. No subir carga', sets: 4 },
+        { name: 'Peso muerto rumano (RDL)', target: '3x6 RPE 7-8. Sumá 2,5 kg por semana (Sem4 descarga: 2 series)', sets: 3 },
+        { name: 'Sentadilla búlgara', target: '3x8 por pierna con mancuernas. +1 rep o +2 kg por semana', sets: 3 },
+        { name: 'Plancha Copenhague (aductores)', target: '3x20 seg por lado', sets: 3 }
       ]
     },
     {
       id: 'martes',
-      label: 'Martes — Fuerza-potencia + hipertrofia superior (contacto)',
+      label: 'Martes — Superior: fuerza + potencia (bloque masa 4 sem)',
       exercises: [
-        { name: 'Press banca', target: '4x5 @ 75% (~75 kg), RPE 7-8. Sumá 2,5 kg cuando las 4 series salgan a RPE 7', sets: 4 },
-        { name: '→ Lanzamiento balón medicinal desde el pecho', target: '4x3, explosivo', sets: 4 },
-        { name: 'Remo con barra', target: '4x8', sets: 4 },
-        { name: 'Dominadas (o jalón al pecho)', target: '3 series dejando 1-2 reps en reserva (jalón: 3x10)', sets: 3 },
-        { name: 'Press militar', target: '3x6-8', sets: 3 },
-        { name: 'Lanzamiento rotacional de balón medicinal contra la pared', target: '3x5 por lado, explosivo', sets: 3 },
-        { name: 'Press inclinado con mancuernas', target: '3x10', sets: 3 },
-        { name: 'Paseo del granjero', target: '4x30 m, pesado, tronco firme', sets: 4 }
+        { name: 'Press banca', target: '4x5. Sem1 ~77,5 kg RPE 7 · Sem2 ~80 RPE 8 · Sem3 ~82,5 RPE 8-9 · Sem4 descarga 3x4 ~70. Ajustá a tu carga real', sets: 4 },
+        { name: '→ Lanzamiento balón medicinal desde el pecho', target: '4x3, explosivo, pausa completa', sets: 4 },
+        { name: 'Remo con barra', target: '4x6-8. +2,5 kg cuando completes 4x8', sets: 4 },
+        { name: 'Press militar', target: '3x6. +2,5 kg por semana si sale RPE 8 o menos', sets: 3 },
+        { name: 'Dominadas (o jalón al pecho)', target: '3 series con 1-2 reps en reserva; sumá lastre o reps cada semana', sets: 3 },
+        { name: 'Paseo del granjero', target: '3x30 m, pesado, tronco firme', sets: 3 }
       ]
     },
     {
       id: 'miercoles',
-      label: 'Miércoles — Velocidad, cambios de dirección y contacto + circuito',
+      label: 'Miércoles — Inferior: potencia + hipertrofia',
       exercises: [
-        { name: 'Aceleraciones 10 m (salida parado, de costado y de espaldas)', target: '6x10 m, volvé caminando', sets: 6 },
-        { name: 'Sprints 20 m', target: '4x20 m, 90 seg de pausa', sets: 4 },
-        { name: 'Frenado: sprint 10 m + clavar en 3 pasos', target: '4 repeticiones', sets: 4 },
-        { name: '5-10-5 (pro agility)', target: '4 repeticiones, descanso completo', sets: 4 },
-        { name: 'Zigzag con conos (cortes de 45°)', target: '4 repeticiones, descanso completo', sets: 4 },
-        { name: 'Contacto: empuje de trineo (o empuje con el hombro contra bolsa/compañero)', target: '4x10 m, máxima potencia', sets: 4 },
-        { name: 'Circuito: Goblet squat', target: '3 vueltas x 40 seg trabajo / 20 seg pausa (1 min entre vueltas)', sets: 3 },
-        { name: 'Circuito: Flexiones de brazos', target: '3 vueltas x 40 seg', sets: 3 },
-        { name: 'Circuito: Swing con kettlebell', target: '3 vueltas x 40 seg', sets: 3 },
-        { name: 'Circuito: Remo invertido (o remo con banda)', target: '3 vueltas x 40 seg', sets: 3 }
+        { name: 'Peso muerto convencional (o trap bar)', target: '3x5 RPE 7-8. Sumá 2,5-5 kg por semana', sets: 3 },
+        { name: '→ Salto horizontal (largo parado)', target: '3x3, máxima distancia, pausa completa', sets: 3 },
+        { name: 'Prensa de piernas', target: '3x10, 1-2 reps en reserva. +1 rep o +5 kg por semana', sets: 3 },
+        { name: 'Hip thrust', target: '3x8. +5 kg por semana', sets: 3 },
+        { name: 'Curl femoral', target: '3x10', sets: 3 },
+        { name: 'Gemelos de pie', target: '3x12, pausa abajo 1 seg', sets: 3 },
+        { name: 'Aceleraciones 10 m', target: '4x10 m al 90%, volvé caminando', sets: 4 }
       ]
     },
     {
       id: 'viernes',
-      label: 'Viernes — Activación pre-partido (25-30 min, terminar fresco)',
+      label: 'Viernes — Superior: hipertrofia (sin piernas, pre-partido)',
       exercises: [
-        { name: 'Movilidad tobillo/cadera + activación de glúteo', target: '2x12, bandas', sets: 2 },
-        { name: 'Salto al cajón reactivo (altura baja)', target: '3x3, rápido y liviano', sets: 3 },
-        { name: 'Aceleraciones 10 m', target: '4x10 m al 90%, pausa completa', sets: 4 },
-        { name: 'Cambios de dirección cortos (5-10-5 suave)', target: '3 repeticiones al 80%', sets: 3 },
-        { name: 'Lanzamiento balón medicinal desde el pecho', target: '2x3, explosivo', sets: 2 }
+        { name: 'Press inclinado con mancuernas', target: '4x8-10, 1-2 reps en reserva. +1 rep o +2 kg por semana', sets: 4 },
+        { name: 'Jalón al pecho o remo en polea', target: '4x10', sets: 4 },
+        { name: 'Elevaciones laterales', target: '3x12-15', sets: 3 },
+        { name: 'Curl de bíceps', target: '3x10-12', sets: 3 },
+        { name: 'Extensión de tríceps', target: '3x10-12', sets: 3 },
+        { name: 'Lanzamiento rotacional de balón medicinal contra la pared', target: '3x4 por lado, explosivo', sets: 3 }
       ]
     },
     {
@@ -834,7 +828,7 @@ document.getElementById('a-fecha').value = todayISO();
 document.getElementById('fa-fecha').value = todayISO();
 document.getElementById('m-fecha').value = todayISO();
 document.getElementById('m-hora').value = nowHHMM();
-document.getElementById('header-sub').textContent = 'Rutina fuerza-potencia · Lun/Mié/Vie';
+document.getElementById('header-sub').textContent = 'Rutina fuerza-potencia · Lun/Mar/Mié/Vie';
 renderRoutine();
 buildDayPicker();
 
