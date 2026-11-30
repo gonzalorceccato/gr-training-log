@@ -1,4 +1,4 @@
-const CACHE = 'gr-training-v8';
+const CACHE = 'gr-training-v9';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', e => {

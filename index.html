@@ -96,6 +96,7 @@
   .set-row { display: flex; gap: 6px; margin-bottom: 6px; align-items:center; }
   .set-row span { font-size: 12px; color: var(--text-dim); width: 20px; }
   .set-row input { padding: 8px; font-size: 14px; }
+  .mini-row input { padding: 8px 2px; text-align: center; min-width: 0; }
 
   .tabbar {
     position: fixed; bottom: 0; left: 0; right: 0;
@@ -369,17 +370,17 @@ const LS_MEALS = 'gr_meals_log_v1';
 const LS_FREEACT = 'gr_freeactivity_log_v1';
 
 const DEFAULT_ROUTINE = {
-  updated: '2026-11-30 v5',
+  updated: '2026-11-30 v6',
   days: [
     {
       id: 'lunes',
       label: 'Lunes — Inferior: fuerza + potencia (bloque masa 4 sem)',
       exercises: [
         { name: 'Sentadilla', target: '4x5. Sem1 ~105 kg RPE 7 · Sem2 ~110 RPE 8 · Sem3 ~115 RPE 8-9 · Sem4 descarga 3x4 ~95. Ajustá a tu carga real', sets: 4 },
-        { name: '→ Salto vertical con contramovimiento (contraste)', target: '4x3, peso corporal, máxima altura, 2-3 min de pausa. No subir carga', sets: 4 },
+        { mode: 'jump', name: '→ Salto vertical con contramovimiento (contraste)', target: '4x3, peso corporal, máxima altura, 2-3 min de pausa. No subir carga', sets: 4 },
         { name: 'Peso muerto rumano (RDL)', target: '3x6 RPE 7-8. Sumá 2,5 kg por semana (Sem4 descarga: 2 series)', sets: 3 },
         { name: 'Sentadilla búlgara', target: '3x8 por pierna con mancuernas. +1 rep o +2 kg por semana', sets: 3 },
-        { name: 'Plancha Copenhague (aductores)', target: '3x20 seg por lado', sets: 3 }
+        { mode: 'time', name: 'Plancha Copenhague (aductores)', target: '3x20 seg por lado', sets: 3 }
       ]
     },
     {
@@ -390,8 +391,8 @@ const DEFAULT_ROUTINE = {
         { name: '→ Lanzamiento balón medicinal desde el pecho', target: '4x3, explosivo, pausa completa', sets: 4 },
         { name: 'Remo con barra', target: '4x6-8. +2,5 kg cuando completes 4x8', sets: 4 },
         { name: 'Press militar', target: '3x6. +2,5 kg por semana si sale RPE 8 o menos', sets: 3 },
-        { name: 'Dominadas (o jalón al pecho)', target: '3 series con 1-2 reps en reserva; sumá lastre o reps cada semana', sets: 3 },
-        { name: 'Paseo del granjero', target: '3x30 m, pesado, tronco firme', sets: 3 }
+        { mode: 'bw', name: 'Dominadas (o jalón al pecho)', target: '3 series con 1-2 reps en reserva; sumá lastre o reps cada semana', sets: 3 },
+        { mode: 'carry', name: 'Paseo del granjero', target: '3x30 m, pesado, tronco firme', sets: 3 }
       ]
     },
     {
@@ -399,20 +400,20 @@ const DEFAULT_ROUTINE = {
       label: 'Miércoles — Inferior: potencia + hipertrofia',
       exercises: [
         { name: 'Peso muerto convencional (o trap bar)', target: '3x5 RPE 7-8. Sumá 2,5-5 kg por semana', sets: 3 },
-        { name: '→ Salto horizontal (largo parado)', target: '3x3, máxima distancia, pausa completa', sets: 3 },
+        { mode: 'jump', name: '→ Salto horizontal (largo parado)', target: '3x3, máxima distancia, pausa completa', sets: 3 },
         { name: 'Prensa de piernas', target: '3x10, 1-2 reps en reserva. +1 rep o +5 kg por semana', sets: 3 },
         { name: 'Hip thrust', target: '3x8. +5 kg por semana', sets: 3 },
         { name: 'Curl femoral', target: '3x10', sets: 3 },
         { name: 'Gemelos de pie', target: '3x12, pausa abajo 1 seg', sets: 3 },
-        { name: 'Aceleraciones 10 m', target: '4x10 m al 90%, volvé caminando', sets: 4 }
+        { mode: 'run', name: 'Aceleraciones 10 m', target: '4x10 m al 90%, volvé caminando', sets: 4 }
       ]
     },
     {
       id: 'viernes',
       label: 'Viernes — Superior: hipertrofia 3/7 (sin piernas, pre-partido)',
       exercises: [
-        { name: 'Press inclinado con mancuernas — método 3/7', target: '3 rondas de 3-4-5-6-7 reps con 15 seg entre series y 3 min entre rondas. Carga fija ~70% (la que harías ~10 reps). Cada semana +2 kg si completás todo', sets: 3 },
-        { name: 'Jalón al pecho o remo en polea — método 3/7', target: '2 rondas de 3-4-5-6-7 reps con 15 seg entre series y 3 min entre rondas. Carga fija ~70%. +2,5 kg por semana si completás todo', sets: 2 },
+        { mode: 'three7', name: 'Press inclinado con mancuernas — método 3/7', target: '3 rondas de 3-4-5-6-7 reps con 15 seg entre series y 3 min entre rondas. Carga fija ~70% (la que harías ~10 reps). Cada semana +2 kg si completás todo', sets: 3 },
+        { mode: 'three7', name: 'Jalón al pecho o remo en polea — método 3/7', target: '2 rondas de 3-4-5-6-7 reps con 15 seg entre series y 3 min entre rondas. Carga fija ~70%. +2,5 kg por semana si completás todo', sets: 2 },
         { name: 'Elevaciones laterales', target: '3x12-15', sets: 3 },
         { name: 'Curl de bíceps', target: '3x10-12', sets: 3 },
         { name: 'Extensión de tríceps', target: '3x10-12', sets: 3 },
@@ -423,8 +424,8 @@ const DEFAULT_ROUTINE = {
       id: 'domingo',
       label: 'Domingo — Recuperación post-partido + zona 2',
       exercises: [
-        { name: 'Bici, caminata o trote muy suave', target: '30-40 min a ritmo conversable (FC aprox. 115-135)', sets: 1 },
-        { name: 'Movilidad general + foam roller', target: '10 min', sets: 1 }
+        { mode: 'min', name: 'Bici, caminata o trote muy suave', target: '30-40 min a ritmo conversable (FC aprox. 115-135)', sets: 1 },
+        { mode: 'min', name: 'Movilidad general + foam roller', target: '10 min', sets: 1 }
       ]
     }
   ]
@@ -537,25 +538,62 @@ function selectDay(id) {
   document.querySelectorAll('#day-picker button').forEach(b => b.classList.toggle('active', b.dataset.day === id));
   renderLogExercises();
 }
+/* Modos de carga por ejercicio: definen qué campos se muestran al registrar */
+const FIELD_DEFS = {
+  kg:     { key: 'kg',   ph: 'kg',            step: '0.5' },
+  lastre: { key: 'kg',   ph: '+kg (vacío=PC)', step: '0.5' },
+  reps:   { key: 'reps', ph: 'reps' },
+  rpe:    { key: 'rpe',  ph: 'RPE', min: 1, max: 10 },
+  seg:    { key: 'seg',  ph: 'seg' },
+  m:      { key: 'm',    ph: 'metros' },
+  cm:     { key: 'cm',   ph: 'cm (opc.)' },
+  min:    { key: 'min',  ph: 'minutos' }
+};
+const MODE_FIELDS = {
+  weight: ['kg', 'reps', 'rpe'],
+  bw:     ['lastre', 'reps', 'rpe'],   // peso corporal (+ lastre opcional)
+  time:   ['seg', 'lastre', 'rpe'],    // isométricos (plancha, etc.)
+  carry:  ['kg', 'm', 'rpe'],          // paseo del granjero
+  run:    ['m', 'seg', 'rpe'],         // sprints / aceleraciones
+  jump:   ['cm', 'reps', 'rpe'],       // saltos
+  min:    ['min', 'rpe']               // cardio / movilidad
+};
+function exMode(ex) { return ex.mode || 'weight'; }
+
 function renderLogExercises() {
   const day = routine.days.find(d => d.id === currentDayId);
   const wrap = document.getElementById('log-exercises');
   wrap.innerHTML = day.exercises.map((ex, i) => {
     const nSets = ex.sets || 3;
+    const mode = exMode(ex);
     let setsHtml = '';
     for (let s = 1; s <= nSets; s++) {
-      setsHtml += `
-        <div class="set-row">
-          <span>S${s}</span>
-          <input type="number" step="0.5" placeholder="kg" id="ex${i}-set${s}-kg">
-          <input type="number" placeholder="reps" id="ex${i}-set${s}-reps">
-          <input type="number" placeholder="RPE" id="ex${i}-set${s}-rpe" min="1" max="10">
-        </div>`;
+      if (mode === 'three7') {
+        const minis = [3,4,5,6,7].map((r, k) =>
+          `<input type="number" inputmode="numeric" value="${r}" id="ex${i}-set${s}-m${k}" aria-label="reps mini-serie ${k+1}">`).join('');
+        setsHtml += `
+          <div class="set-row">
+            <span>R${s}</span>
+            <input type="number" step="0.5" placeholder="kg (fijo)" id="ex${i}-set${s}-kg">
+            <input type="number" placeholder="RPE última" id="ex${i}-set${s}-rpe" min="1" max="10">
+          </div>
+          <div class="set-row mini-row"><span></span>${minis}</div>`;
+      } else {
+        const inputs = (MODE_FIELDS[mode] || MODE_FIELDS.weight).map(f => {
+          const d = FIELD_DEFS[f];
+          return `<input type="number" inputmode="decimal" ${d.step ? `step="${d.step}"` : ''} ${d.min ? `min="${d.min}" max="${d.max}"` : ''} placeholder="${d.ph}" id="ex${i}-set${s}-${f}">`;
+        }).join('');
+        setsHtml += `<div class="set-row"><span>S${s}</span>${inputs}</div>`;
+      }
     }
+    const hint = mode === 'three7'
+      ? '<div class="ex-target">Cada ronda: 5 mini-series con 15 seg de pausa. Las reps vienen cargadas 3-4-5-6-7: cambiá solo las que no completes.</div>'
+      : (mode === 'bw' ? '<div class="ex-target">Peso corporal: dejá "+kg" vacío. Si usás lastre (o el peso del jalón), cargalo ahí.</div>' : '');
     return `
       <div class="exercise-block">
         <div class="ex-name">${ex.name}</div>
         <div class="ex-target">Objetivo: ${ex.target}</div>
+        ${hint}
         ${setsHtml}
       </div>`;
   }).join('');
@@ -565,16 +603,32 @@ function saveTrainingLog() {
   const date = document.getElementById('log-date').value;
   if (!date) { alert('Elegí una fecha'); return; }
   const day = routine.days.find(d => d.id === currentDayId);
+  const val = id => document.getElementById(id).value;
   const exercises = day.exercises.map((ex, i) => {
     const sets = [];
     const nSets = ex.sets || 3;
+    const mode = exMode(ex);
     for (let s = 1; s <= nSets; s++) {
-      const kg = document.getElementById(`ex${i}-set${s}-kg`).value;
-      const reps = document.getElementById(`ex${i}-set${s}-reps`).value;
-      const rpe = document.getElementById(`ex${i}-set${s}-rpe`).value;
-      if (kg || reps || rpe) sets.push({ set: s, kg: kg ? Number(kg) : null, reps: reps ? Number(reps) : null, rpe: rpe ? Number(rpe) : null });
+      const id = f => `ex${i}-set${s}-${f}`;
+      if (mode === 'three7') {
+        const kg = val(id('kg')), rpe = val(id('rpe'));
+        if (!kg && !rpe) continue; // ronda no hecha
+        const mini = [0,1,2,3,4].map(k => Number(val(id('m' + k)) || 0));
+        sets.push({ set: s, kg: kg ? Number(kg) : null, mini, reps: mini.reduce((a, b) => a + b, 0), rpe: rpe ? Number(rpe) : null });
+      } else {
+        const entry = { set: s };
+        let any = false;
+        (MODE_FIELDS[mode] || MODE_FIELDS.weight).forEach(f => {
+          const d = FIELD_DEFS[f];
+          const v = val(id(f));
+          if (v !== '') { entry[d.key] = Number(v); any = true; }
+        });
+        if (!any) continue;
+        if (mode === 'bw' && entry.kg == null) entry.pc = true;
+        sets.push(entry);
+      }
     }
-    return { name: ex.name, target: ex.target, sets };
+    return { name: ex.name, target: ex.target, mode, sets };
   }).filter(e => e.sets.length > 0);
 
   if (exercises.length === 0) { alert('Cargá al menos una serie'); return; }
@@ -591,6 +645,22 @@ function saveTrainingLog() {
   document.getElementById('log-notes').value = '';
   renderLogExercises();
   toast('Sesión guardada ✔');
+}
+
+function fmtSet(s) {
+  const p = [];
+  if (s.mini) p.push((s.kg != null ? s.kg + 'kg ' : '') + '[' + s.mini.join('-') + ']');
+  else {
+    if (s.pc) p.push('PC' + (s.kg ? '+' + s.kg + 'kg' : ''));
+    else if (s.kg != null) p.push(s.kg + 'kg');
+    if (s.reps != null) p.push('x' + s.reps);
+    if (s.seg != null) p.push(s.seg + 'seg');
+    if (s.m != null) p.push(s.m + 'm');
+    if (s.cm != null) p.push(s.cm + 'cm');
+    if (s.min != null) p.push(s.min + 'min');
+  }
+  if (s.rpe) p.push('@RPE' + s.rpe);
+  return p.join(' ') || '-';
 }
 
 /* ==================== ACTIVIDAD LIBRE ==================== */
@@ -666,7 +736,7 @@ function renderHistory() {
     trWrap.innerHTML = [...trainingLog].reverse().map((t, idxRev) => {
       const idx = trainingLog.length - 1 - idxRev;
       const detail = t.exercises.map(e =>
-        e.name + ': ' + e.sets.map(s => `${s.kg ?? '-'}kg x${s.reps ?? '-'}${s.rpe ? ' @RPE'+s.rpe : ''}`).join(', ')
+        e.name + ': ' + e.sets.map(fmtSet).join(', ')
       ).join('\n');
       return `<div class="history-item">
         <div class="hi-top"><span>${fmtDate(t.fecha)} — ${t.dayLabel}</span></div>
